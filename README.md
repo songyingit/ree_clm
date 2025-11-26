@@ -11,8 +11,8 @@
 ## Table of Contents
 - [Abstract](#abstract)
 - [Dataset](#dataset)
-- [Model Development](#model-development)
-- [Interpretable ML](#interpretable-ml)
+- [Predictor Development](#predictor-development)
+- [Interpretable Machine Learning](#interpretable-machine-learning)
 - [Virtual Screening](#virtual-screening)
 - [Generative Design](#generative-design)
 - [Active Learning](#active-learning)
@@ -28,7 +28,7 @@ This work combines state-of-the-art chemical language models (CLMs) with high-th
 
 Compiled 2,425 experimental REE distribution coefficients (Log D) between REEs and 104 ligands from literature sources. Distribution coefficient is defined as Log D = log([REE]<sub>org</sub>/[REE]<sub>aq</sub>).
 
-## Model Development
+## Predictor Development
 
 ### Featurization
 Three feature categories were used:
@@ -36,14 +36,14 @@ Three feature categories were used:
 - **REE features:** Atomic properties (14)
 - **Experimental features:** pH, temperature, solvent properties (18)
 
-**Sample Code:** [`featurization.py`](./code/featurization.py)
+**Sample Code:** [`featurization.py`](https://github.com/songyingit/ree_clm/blob/main/clm_predictor/featurization.py)
 
 ### Model Training
 Employed 5-fold nested cross-validation for robust evaluation given limited data. Compared traditional ML models and MLP.
 
-**Sample Code:** [`hypopt_nested_cv_ml_models.py`](./code/hypopt_nested_cv_ml_models.py), [`hypopt_nested_cv_mlp.py`](./code/hypopt_nested_cv_mlp.py)
+**Sample Code:** [`hypopt_nested_cv_ml_models.py`](https://github.com/songyingit/ree_clm/blob/main/clm_predictor/hypopt_nested_cv_ml_models.py), [`hypopt_nested_cv_mlp.py`](https://github.com/songyingit/ree_clm/blob/main/clm_predictor/hypopt_nested_cv_mlp.py)
 
-### Performance
+### Performance and Benchmark
 
 Overall, MoLFormer embeddings with XGBoost downstream model showed the best performance (R<sup>2</sup>). 
 
@@ -57,12 +57,12 @@ Our model achieves superior performance with simpler architecture and reduced tr
   <img src="./figure/benchmark.png" alt="Model Benchmark" width="600"/>
 </p>
 
-## Interpretable ML
+## Interpretable Machine Learning
 
 ### SHAP Analysis
 Identified key predictive features: solution pH, REE descriptors, and specific MoLFormer embedding dimensions showed highest SHAP values.
 
-**Sample Code:** [`shap_analysis.py`](./code/shap_analysis.py)
+**Sample Code:** [`shap_analysis.py`](https://github.com/songyingit/ree_clm/blob/main/interpretable_ml/shap_analysis.py)
 
 <p align="center">
   <img src="./figure/SHAP.png" alt="SHAP Analysis" width="600"/>
@@ -71,7 +71,7 @@ Identified key predictive features: solution pH, REE descriptors, and specific M
 ### Structure-Activity Relationship (SAR)
 Correlated SHAP-identified critical MoLFormer dimensions with functional group counts to reveal encoded chemical features and structure-activity relationships.
 
-**Sample Code:** [`sar_analysis.py`](./code/sar_analysis.py)
+**Sample Code:** [`sar_analysis.py`](https://github.com/songyingit/ree_clm/blob/main/interpretable_ml/sar_analysis.py)
 
 <p align="center">
   <img src="./figure/SAR.png" alt="SAR Analysis" width="600"/>
@@ -81,13 +81,13 @@ Correlated SHAP-identified critical MoLFormer dimensions with functional group c
 
 Trained 5 ensemble models using optimal hyperparameters from nested cross-validation. Screened large chemical libraries including UIUC HTSF, Enamine, and ZINC (cLogP > 5) databases for promising candidates.
 
-**Sample Code:** [`train_ensemble_models.py`](./code/train_ensemble_models.py), [`virtual_screen.py`](./code/virtual_screen.py)
+**Sample Code:** [`train_ensemble_models.py`](https://github.com/songyingit/ree_clm/blob/main/virtual_screen/train_ensemble_models.py), [`virtual_screen.py`](https://github.com/songyingit/ree_clm/blob/main/virtual_screen/virtual_screen.py)
 
 ## Generative Design
 
 Applied MolGen generative model to produce both training-similar ligands (exploitation) and novel structures beyond training chemical space (exploration), demonstrating effective sampling diversity.
 
-**Sample Code:** [`molgen.py`](./code/molgen.py)
+**Sample Code:** [`molgen.py`](https://github.com/songyingit/ree_clm/blob/main/generative/molgen.py)
 
 <p align="center">
   <img src="./figure/molgen.png" alt="Generative Design" width="600"/>
